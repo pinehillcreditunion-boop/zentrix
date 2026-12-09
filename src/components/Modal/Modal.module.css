@@ -1,0 +1,198 @@
+.modal_screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: rgba(5, 16, 33, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    animation: overlayFade 0.2s ease;
+}
+
+/* Modal positioning */
+
+.modal_center {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    animation: modalAppear 0.3s ease;
+}
+
+/* Modal card */
+
+.modal_input_card {
+    position: relative;
+    width: 100%;
+    padding: 34px 30px 28px;
+    box-sizing: border-box;
+    background: black;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.22),
+        0 5px 18px rgba(18, 57, 111, 0.08);
+
+    text-align: center;
+}
+
+/* Zentrix blue accent */
+
+.modal_input_card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 30%;
+    width: 40%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #12396F,
+        #3989D6,
+        #75B9F1
+    );
+
+    border-radius: 0 0 10px 10px;
+}
+
+/* Modal message */
+
+.modal_heading {
+    margin: 0 0 27px;
+
+    color: #183653;
+    font-family: "DM Sans", "Poppins", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.7;
+    letter-spacing: -0.2px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Confirmation button */
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 20px;
+
+    color: #FFFFFF;
+    background:#12396F;
+
+    border: none;
+    border-radius: 11px;
+
+    font-family: "DM Sans", "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(18, 57, 111, 0.22);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button:focus-visible {
+    outline: 3px solid rgba(57, 137, 214, 0.35);
+    outline-offset: 3px;
+}
+
+/* Animations */
+
+@keyframes overlayFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive */
+
+@media screen and (max-width: 550px) {
+    .modal_center {
+        max-width: 390px;
+    }
+
+    .modal_input_card {
+        padding: 30px 23px 24px;
+        border-radius: 18px;
+    }
+
+    .modal_heading {
+        font-size: 15px;
+        margin-bottom: 23px;
+    }
+
+    .modal_button {
+        min-height: 47px;
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .modal_screen {
+        padding: 14px;
+    }
+
+    .modal_input_card {
+        padding: 27px 18px 21px;
+    }
+
+    .modal_heading {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal_screen,
+    .modal_center {
+        animation: none;
+    }
+
+    .modal_button {
+        transition: none;
+    }
+}
