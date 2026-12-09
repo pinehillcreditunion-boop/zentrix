@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import styles from './SendToCard.module.css';
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from 'react-router-dom';
@@ -8,7 +8,7 @@ import Wallet from '../components/Wallet';
 import FavoriteModal from '../components/Modal/FavouriteCard';
 import ConfirmTransferModal from '../components/Modal/ConfirmTransfer';
 import SuccessModal from '../components/Modal/SuccessModal';
-import { fetchTransfersAccount, sendAccount } from '../store/action/userAppStorage';
+import { sendAccount } from '../store/action/userAppStorage';
 import Loader from '../components/Modal/LoadingModal';
 import Modal from '../components/Modal/Modal';
 import OtpModal from '../components/Modal/OtpModal';
@@ -27,41 +27,21 @@ function SendToCard() {
     let [nameOfCountry, setNameOfCountry] = useState('')
     let [isSuccessModal, setIsSuccessModal] = useState(false)
     let [addToFavorite, setIsAddToFavorite] = useState(false)
-    let [isTransfer, setIsTransfer] = useState([])
     let [isError, setIsError] = useState(false)
     let [isErrorInfo, setIsErrorInfo] = useState('')
     let [isUrl, setIsUrl] = useState('')
     let [isLoading, setIsLoading] = useState(true)
-    let [isShow, setIsShow] = useState(true)
     let [isSuccessData, setIsSuccessData] = useState({})
     let [isOtp, setIsOtp] = useState(false)
 
 
     //initialising reduzx
     let dispatch = useDispatch()
-    let { color, user } = useSelector(state => state.userAuth)
+    let { user } = useSelector(state => state.userAuth)
     //initialise router
     let navigate = useNavigate()
 
 
-    useEffect(() => {
-        fetchTransfers()
-    }, [])
-
-    let fetchTransfers = async () => {
-        let res = await dispatch(fetchTransfersAccount())
-        if (!res.bool) {
-            setIsError(true)
-            setIsErrorInfo(res.message)
-            setIsLoading(false)
-            return
-        }
-        //filtering trnsfer
-        let allTransfers = res.message
-        let filteredTransfer = allTransfers.filter(data => data.medium === 'Card Number')
-        setIsTransfer(filteredTransfer)
-        setIsLoading(false)
-    }
 
     let onChangeHandler = (name, val) => {
         if (name === 'nameOfBank') {
@@ -129,7 +109,6 @@ function SendToCard() {
             setIsUrl(res.url)
             return
         }
-        setIsTransfer(prev => [...prev, res.message])
         setAmount('')
         setIsLoading(false)
         setIsUrl(res.url)
@@ -176,10 +155,6 @@ function SendToCard() {
         setIsFavorite(false)
     }
 
-
-    let changeHandler = () => {
-        setIsShow(prev => !prev)
-    }
 
     let closeModal = () => {
         setIsError(prev => !prev)

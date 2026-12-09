@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import styles from './SendToCard.module.css';
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from 'react-router-dom';
@@ -33,7 +33,6 @@ function SendToAccont() {
     let [isErrorInfo, setIsErrorInfo] = useState('')
     let [isUrl, setIsUrl] = useState('')
     let [isLoading, setIsLoading] = useState(true)
-    let [isShow, setIsShow] = useState(true)
     let [isSuccessData, setIsSuccessData] = useState({})
     let [isOtp, setIsOtp] = useState(false)
     let [isMode, setIsMode] = useState(false)
@@ -45,23 +44,11 @@ function SendToAccont() {
 
     //initialising reduzx
     let dispatch = useDispatch()
-    let { color, user, accounts } = useSelector(state => state.userAuth)
+    let { user, accounts } = useSelector(state => state.userAuth)
     //initialise router
     let navigate = useNavigate()
 
-    useEffect(() => {
-        fetchTransfers()
-    }, [])
-
-    useEffect(() => {
-        if (accounts.length > 0) {
-            setSourceAccount(accounts[0])
-            setSourceAccountNumber(accounts[0].accountNumber)
-        }
-    }, [])
-
-
-    let fetchTransfers = async () => {
+    const fetchTransfers = useCallback(async () => {
         let res = await dispatch(fetchAllAccount())
         if (!res.bool) {
             setIsError(true)
@@ -85,7 +72,18 @@ function SendToAccont() {
         setIsAccount(res.message)
         setIsLoading(false)
         //setIsMode(true)
-    }
+    }, [dispatch, sourceAccountNumber]);
+
+    useEffect(() => {
+        fetchTransfers();
+    }, [fetchTransfers]);
+
+    useEffect(() => {
+        if (Array.isArray(accounts) && accounts.length > 0 && !sourceAccount) {
+            setSourceAccount(accounts[0]);
+            setSourceAccountNumber(accounts[0].accountNumber);
+        }
+    }, [accounts, sourceAccount]);
 
     let onChangeHandler = (name, val) => {
         if (name === 'nameOfBank') {
@@ -293,17 +291,6 @@ function SendToAccont() {
     }
 
 
-    let myBankHandler = () => {
-        setIsMyBank(true)
-
-    }
-
-    let otherBankHandler = () => {
-        setIsMyBank(false)
-
-    }
-
-
     let closeModeModal = (data) => {
         if (data === 'myBank') {
             setIsMode(false)
@@ -383,7 +370,7 @@ function SendToAccont() {
                                 <h6 > Source Account </h6>
 
                                 <select value={sourceAccountNumber} onChange={selectAccountHandler}>
-                                    {accounts.map(data => <option>{data.accountNumber}</option>)}
+                                    {(accounts || []).map(data => <option key={data._id || data.accountNumber} value={data.accountNumber}>{data.accountNumber}</option>)}
                                 </select>
 
 
@@ -395,7 +382,7 @@ function SendToAccont() {
                                     <h6 > Select Recipient Account </h6>
 
                                     <select value={accountNumber} onChange={selectRecipientAccountHandler}>
-                                        {isAccount.map(data => <option>{data.accountNumber}</option>)}
+                                        {isAccount.map(data => <option key={data._id || data.accountNumber} value={data.accountNumber}>{data.accountNumber}</option>)}
                                     </select>
 
                                     <input placeholder='Account Holder Name' onChange={(e) => onChangeHandler('nameOfAccount', e.target.value)} value={accountName} required />

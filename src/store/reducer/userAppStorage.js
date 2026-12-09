@@ -24,8 +24,7 @@ const initialState = {
     cards: [],
     paymentData: null,
     loans: [],
-    histories: [],
-    admin: null
+    histories: []
 }
 
 
