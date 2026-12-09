@@ -89,10 +89,12 @@ function PublicLandingChat() {
     if (!document.getElementById(scriptId)) {
       const script = document.createElement("script");
       script.id = scriptId;
-      script.src = "https://code.jivosite.com/widget/ivauUm3r6f";
+      script.src = "https://code.jivosite.com/widget/FUzlcpeBTc";
       script.async = true;
       document.body.appendChild(script);
     }
+   
+
 
     return () => {
       document.getElementById(scriptId)?.remove();
