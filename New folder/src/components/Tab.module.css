@@ -1,0 +1,4 @@
+/* The shared SideBar component renders the responsive mobile tab bar now. */
+.tab { display: none !important; }
+.tabsection { display: none; }
+.tabsectionMiddle { display: none; }

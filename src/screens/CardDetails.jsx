@@ -12,14 +12,11 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 
 function CardDetails() {
-    let [isInfo, setIsInfo] = useState(false)
     let [isLoading, setIsLoading] = useState(false)
     let [card, setIsCard] = useState(false)
     let [isError, setIsError] = useState(false)
     let [isErrorInfo, setIsErrorInfo] = useState('')
-    let [isConfirm, setIsConfirm] = useState(false)
-    let { user, accounts, cards } = useSelector(state => state.userAuth)
-    let [nameOnCard, setNameOnCard] = useState(`${user.firstName} ${user.lastName}`)
+    let { cards } = useSelector(state => state.userAuth)
     let navigate = useNavigate()
     let dispatch = useDispatch()
     let { id } = useParams()
@@ -27,9 +24,9 @@ function CardDetails() {
 
 
     useEffect(() => {
-        let foundCard = cards.find(data => data._id == id)
+        let foundCard = cards.find(data => data._id === id)
         setIsCard(foundCard)
-    }, [])
+    }, [cards, id])
 
 
     let deleteHandler = async (id) => {
@@ -47,11 +44,6 @@ function CardDetails() {
 
     let newCardHandler = () => {
         navigate('/new-card-form')
-    }
-
-
-    let changeHandler = () => {
-        setIsInfo(prev => !prev)
     }
 
 

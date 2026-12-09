@@ -42,25 +42,25 @@ function Withdraw() {
     let onChangeHandler = (name, val) => {
         if (name === 'amount') {
             setAmount(val)
-        } else if (name == 'country') {
+        } else if (name === 'country') {
             setIsCountry(val)
 
-        } else if (name == 'nameOfBank') {
+        } else if (name === 'nameOfBank') {
             setIsNameOfBank(val)
 
-        } else if (name == 'accountName') {
+        } else if (name === 'accountName') {
             setIsAccountName(val)
 
-        } else if (name == 'accountNumber') {
+        } else if (name === 'accountNumber') {
             setIsAccountNumber(val)
 
-        } else if (name == 'stateName') {
+        } else if (name === 'stateName') {
             setIsStateName(val)
 
-        } else if (name == 'bankAddress') {
+        } else if (name === 'bankAddress') {
             setIsBankAddress(val)
 
-        } else if (name == 'routeNumber') {
+        } else if (name === 'routeNumber') {
             setIsRouteNumber(val)
         }
     }
@@ -95,12 +95,12 @@ function Withdraw() {
 
 
     useEffect(() => {
-        if(accounts.length > 0){
+        if (Array.isArray(accounts) && accounts.length > 0) {
             setSourceAccount(accounts[0])
             setSourceAccountNumber(accounts[0].accountNumber)
         }
        
-    }, [])
+    }, [accounts])
 
 
     let submitHandler = async (e) => {

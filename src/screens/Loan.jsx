@@ -59,37 +59,37 @@ function Loan() {
     
 
     let changeHandler = (name,value)=>{
-        if(name == 'marital'){
+        if(name === 'marital'){
             setIsData(prev=>{
                 return {
                     ...prev,marital:value
                 }})
-        }else if(name == 'occupation'){
+        }else if(name === 'occupation'){
             setIsData(prev=>{
                 return {
                     ...prev,occupation:value
                 }})
-        }else if(name == 'address'){
+        }else if(name === 'address'){
             setIsData(prev=>{
                 return {
                     ...prev,address:value
                 }})
-        }else if(name == 'amount'){
+        }else if(name === 'amount'){
             setIsData(prev=>{
                 return {
                     ...prev,amount:value
                 }})
-        }else if(name == 'income'){
+        }else if(name === 'income'){
             setIsData(prev=>{
                 return {
                     ...prev,income:value
                 }})
-        }else if(name == 'purpose'){
+        }else if(name === 'purpose'){
             setIsData(prev=>{
                 return {
                     ...prev,purpose:value
                 }})
-        }else if(name == 'duration'){
+        }else if(name === 'duration'){
             setIsData(prev=>{
                 return {
                     ...prev,duration:value

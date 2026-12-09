@@ -15,7 +15,6 @@ function CardForm() {
     let [cardType, setCardType] = useState('Debit Card')
     let [isCardNetwork, setIsCardNetwork] = useState('Visa Card')
     let [isLoading, setIsLoading] = useState(false)
-    let [card, setIsCard] = useState(false)
     let [isError, setIsError] = useState(false)
     let [isErrorInfo, setIsErrorInfo] = useState('')
     let [isConfirm, setIsConfirm] = useState(false)
@@ -27,12 +26,12 @@ function CardForm() {
 
     useEffect(()=>{
         //find if any card exist that has not been approved
-        let unverified = cards.find(data=>data.isVerified == false)
+        let unverified = (Array.isArray(cards) ? cards : []).find(data => data.isVerified === false)
         if(!unverified){
             return setIsUnverified(false)
         }
         return setIsUnverified(true)
-    },[])
+    }, [cards])
 
 
 
@@ -73,7 +72,7 @@ function CardForm() {
             setIsLoading(false)
             setIsError(true)
             setIsErrorInfo(response.message)
-            return setIsCard(false)
+            return
         }
         ///// go back to card page
         navigate('/card')

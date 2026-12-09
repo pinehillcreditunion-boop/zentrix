@@ -1,0 +1,38 @@
+
+.modal_screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background: rgba(3, 10, 22, 0.88);
+}
+
+.loader {
+    width: 52px;
+    height: 52px;
+
+    border: 4px solid rgba(59, 130, 214, 0.15);
+    border-top: 4px solid #3B82D6;
+    border-right: 4px solid #3B82D6;
+    border-radius: 50%;
+
+    animation: zentrixSpin 0.7s linear infinite;
+
+    box-shadow: 0 0 15px rgba(59, 130, 214, 0.25);
+}
+
+@keyframes zentrixSpin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+

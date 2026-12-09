@@ -72,7 +72,7 @@ function CardForm() {
         }
         setIsLoading(false)
 
-        let allCards = response.message.filter(data => data.isVerified == true)
+        let allCards = response.message.filter(data => data.isVerified === true)
         setIsCard(response.message[count])
         setCardList(allCards)
         setLengthOfCount(allCards.length)
@@ -119,7 +119,7 @@ function CardForm() {
         }
         setIsLoading(false)
         ///////////////////
-        let allCards = response.message.filter(data => data.isVerified == true)
+        let allCards = response.message.filter(data => data.isVerified === true)
         setIsCard(response.message[count])
         setCardList(allCards)
         setLengthOfCount(allCards.length)

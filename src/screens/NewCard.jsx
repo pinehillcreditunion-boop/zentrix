@@ -1,10 +1,9 @@
-import React,{useEffect} from 'react';
+import React, { useEffect } from 'react';
 import styles from './NewCard.module.css';
-import { useDispatch, useSelector} from "react-redux";
+import { useSelector } from "react-redux";
 import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import SideBar from '../components/SideBar';
-import Wallet from '../components/Wallet';
 import Loader from '../components/loader';
 
 
@@ -12,7 +11,6 @@ import Loader from '../components/loader';
 
 function NewCard() {
     //initialising reduzx
-    let dispatch = useDispatch()
     //initialise router
     let navigate = useNavigate()
     let { user} = useSelector(state => state.userAuth)
@@ -25,15 +23,12 @@ function NewCard() {
             navigate('/dashboard')
         }
 
-    },[])
+    }, [navigate, user?.card])
 
 
 
 
     //loaders state
-    let newCardHandler = ()=>{
-        navigate('/card-form')
-    }
     let continueHandler = ()=>{
         navigate('/home')
     }
