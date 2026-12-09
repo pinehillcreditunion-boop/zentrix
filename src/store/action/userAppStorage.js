@@ -12,41 +12,6 @@ export const DATA = 'DATA'
 export const FETCH_ADMIN = 'FETCH_ADMIN '
 
 
-//pure functions to calculate the time remaining
-
-let calculateRemainingTime = (expiryDate) => {
-  //getting current time in milliseconds
-  const currentTime = new Date().getMilliseconds()
-  //getting expiration time in milliseconds
-  const adjustExpirationTime = (expiryDate * 60 * 60 * 1000)
-  const timeLeft = adjustExpirationTime - currentTime
-  return timeLeft
-}
-
-
-let retrievedAdminStoredToken = () => {
-  let tokenFromStorage = localStorage.getItem('admin_token')
-  let expiryDate = localStorage.getItem('admin_expiry')
-  const timeLeft = calculateRemainingTime(expiryDate)
-
-  if (timeLeft <= 3600) {
-    localStorage.removeItem('admin_token')
-    localStorage.removeItem('admin_expiry')
-    localStorage.removeItem('admin')
-
-    return {
-      adminToken: "",
-      adminExpiresIn: ""
-    }
-  }
-
-  return {
-    adminToken: tokenFromStorage,
-    adminExpiresIn: timeLeft
-  }
-}
-
-
 export const uploadIdentityFile = (file, documentType) => async () => {
   const allowed = ["image/jpeg", "image/png", "image/webp"];
   const maxSize = 5 * 1024 * 1024;
